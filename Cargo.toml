@@ -14,7 +14,7 @@ repository = "https://github.com/gimli-rs/leb128"
 exclude = ["/.travis.yml", "/.coveralls.yml", "/format"]
 
 [dependencies]
-
+prusti-contracts = "0.3.7"
 [dev-dependencies]
 quickcheck = "1.1"
 

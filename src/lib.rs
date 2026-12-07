@@ -41,7 +41,7 @@
 //! ```
 
 #![deny(missing_docs)]
-
+use prusti_contracts::*;
 #[doc(hidden)]
 pub const CONTINUATION_BIT: u8 = 1 << 7;
 #[doc(hidden)]
