@@ -182,6 +182,7 @@ pub mod read {
 pub mod write {
     use super::{low_bits_of_u64, CONTINUATION_BIT};
     use std::io;
+    use prusti_contracts::*;
 
     /// Write `val` to the `std::io::Write` stream `w` as an unsigned LEB128 value.
     ///
@@ -210,9 +211,22 @@ pub mod write {
     }
 
     /// Return the number of bytes needed to encode `value` as unsigned LEB128.
+    #[ensures(1 <= result && result <= 10)]
+    #[ensures(val < 128 ==> result == 1)]
+    #[ensures(val >= 128 ==> result >= 2)]
     pub fn unsigned_len(mut val: u64) -> usize {
         let mut bytes_needed = 0;
         loop {
+            body_invariant!(bytes_needed <= 9);
+            body_invariant!(bytes_needed < 1 || val <= 144115188075855871); // 2^57 - 1
+            body_invariant!(bytes_needed < 2 || val <= 1125899906842623);   // 2^50 - 1
+            body_invariant!(bytes_needed < 3 || val <= 8796093022207);      // 2^43 - 1
+            body_invariant!(bytes_needed < 4 || val <= 68719476735);        // 2^36 - 1
+            body_invariant!(bytes_needed < 5 || val <= 536870911);          // 2^29 - 1
+            body_invariant!(bytes_needed < 6 || val <= 4194303);            // 2^22 - 1
+            body_invariant!(bytes_needed < 7 || val <= 32767);              // 2^15 - 1
+            body_invariant!(bytes_needed < 8 || val <= 255);                // 2^8 - 1
+            body_invariant!(bytes_needed < 9 || val <= 1);                  // 2^1 - 1
             bytes_needed += 1;
             val >>= 7;
             if val == 0 {
