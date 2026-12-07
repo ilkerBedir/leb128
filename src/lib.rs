@@ -148,6 +148,7 @@ pub mod read {
         let mut byte;
 
         loop {
+            body_invariant!(0 <= shift && shift <= 63 && shift % 7 == 0);
             let mut buf = [0];
             r.read_exact(&mut buf)?;
 
