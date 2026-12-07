@@ -41,7 +41,6 @@
 //! ```
 
 #![deny(missing_docs)]
-use prusti_contracts::*;
 #[doc(hidden)]
 pub const CONTINUATION_BIT: u8 = 1 << 7;
 #[doc(hidden)]
@@ -65,6 +64,7 @@ pub mod read {
     use super::{low_bits_of_byte, CONTINUATION_BIT, SIGN_BIT};
     use std::fmt;
     use std::io;
+    use prusti_contracts::*;
 
     /// An error type for reading LEB128-encoded values.
     #[derive(Debug)]
@@ -113,6 +113,7 @@ pub mod read {
         let mut shift = 0;
 
         loop {
+            body_invariant!(0 <= shift && shift <= 63 && shift % 7 == 0);
             let mut buf = [0];
             r.read_exact(&mut buf)?;
 
