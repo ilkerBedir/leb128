@@ -212,12 +212,15 @@ pub mod write {
 
     /// Return the number of bytes needed to encode `value` as unsigned LEB128.
     #[ensures(1 <= result && result <= 10)]
-    #[ensures(val < 128 ==> result == 1)]
-    #[ensures(val >= 128 ==> result >= 2)]
-    pub fn unsigned_len(mut val: u64) -> usize {
+    #[ensures(value < 128 ==> result == 1)]
+    #[ensures(value >= 128 ==> result >= 2)]
+    pub fn unsigned_len(value: u64) -> usize {
+        let mut val = value;
         let mut bytes_needed = 0;
         loop {
             body_invariant!(bytes_needed <= 9);
+            body_invariant!(bytes_needed == 0 ==> val == value);
+            body_invariant!(bytes_needed == 0 || value >= 128);
             body_invariant!(bytes_needed < 1 || val <= 144115188075855871); // 2^57 - 1
             body_invariant!(bytes_needed < 2 || val <= 1125899906842623);   // 2^50 - 1
             body_invariant!(bytes_needed < 3 || val <= 8796093022207);      // 2^43 - 1
