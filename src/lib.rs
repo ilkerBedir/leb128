@@ -228,7 +228,7 @@ pub mod write {
             body_invariant!(bytes_needed < 8 || val <= 255);                // 2^8 - 1
             body_invariant!(bytes_needed < 9 || val <= 1);                  // 2^1 - 1
             bytes_needed += 1;
-            val >>= 7;
+            val /= 128;
             if val == 0 {
                 return bytes_needed;
             }
